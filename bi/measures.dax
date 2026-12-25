@@ -1,0 +1,13 @@
+Net revenue = DIVIDE(SUM(Facts[revenue]),100)
+
+Gross profit = DIVIDE(SUM(Facts[profit]),100)
+
+Gross margin = DIVIDE([Gross profit],[Net revenue])
+
+Billing gap = DIVIDE(SUM(Facts[leakage]),100)
+
+Retention = DIVIDE(SUM(Facts[retained]),SUM(Facts[prior_active]))
+
+New customers = SUM(Facts[acquired])
+
+Ending customers = VAR LastMonth = MAX(Facts[period]) RETURN CALCULATE(SUM(Facts[active]),Facts[period]=LastMonth)

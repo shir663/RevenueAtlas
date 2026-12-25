@@ -1,0 +1,2 @@
+# Python 3.11+ includes SQLite. The optional PostgreSQL loader needs this driver.
+psycopg[binary]==3.3.2

@@ -1,0 +1,62 @@
+{
+  "brand": "RevenueAtlas",
+  "title": "Commercial performance",
+  "file": "performance.csv",
+  "fields": {
+    "period": "int64",
+    "region": "string",
+    "plan": "string",
+    "revenue": "int64",
+    "profit": "int64",
+    "leakage": "int64",
+    "active": "int64",
+    "prior_active": "int64",
+    "acquired": "int64",
+    "retained": "int64",
+    "reactivated": "int64"
+  },
+  "measures": {
+    "Net revenue": [
+      "DIVIDE(SUM(Facts[revenue]),100)",
+      "money"
+    ],
+    "Gross profit": [
+      "DIVIDE(SUM(Facts[profit]),100)",
+      "money"
+    ],
+    "Gross margin": [
+      "DIVIDE([Gross profit],[Net revenue])",
+      "pct"
+    ],
+    "Billing gap": [
+      "DIVIDE(SUM(Facts[leakage]),100)",
+      "money"
+    ],
+    "Retention": [
+      "DIVIDE(SUM(Facts[retained]),SUM(Facts[prior_active]))",
+      "pct"
+    ],
+    "New customers": [
+      "SUM(Facts[acquired])",
+      "int"
+    ],
+    "Ending customers": [
+      "VAR LastMonth = MAX(Facts[period]) RETURN CALCULATE(SUM(Facts[active]),Facts[period]=LastMonth)",
+      "int"
+    ]
+  },
+  "charts": [
+    [
+      "period",
+      "Net revenue"
+    ],
+    [
+      "region",
+      "Billing gap"
+    ]
+  ],
+  "dimensions": [
+    "plan",
+    "region"
+  ]
+}
